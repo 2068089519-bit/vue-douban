@@ -3,6 +3,7 @@ import Vuex from 'vuex'
 import movie from './module/movie'
 import book from './module/book'
 import music from './module/music'
+import user from './module/user'
 
 Vue.use(Vuex);
 
@@ -11,6 +12,7 @@ export default new Vuex.Store({
     modules: {
         movie: movie,
         book: book,
-        music: music
+        music: music,
+        user: user
     }
 });
