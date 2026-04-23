@@ -8,6 +8,7 @@ import index from '@/components/Index';
 import movie from '@/components/movie/Movie';
 import movieSubject from '@/components/movie/MovieSubject';
 import actorInfo from '@/components/movie/MovieActorInfo'
+import hotMovies from '@/components/movie/HotMovies'
 
 import baseMore from '@/components/base/BaseMore';
 
@@ -20,20 +21,30 @@ import musicSubject from '@/components/music/MusicSubject'
 
 import searchResult from '@/components/searchResult'
 
+import login from '@/components/user/Login'
+import my from '@/components/user/My'
+
 Vue.use(Router);
 
-export default new Router({
+const router = new Router({
   routes: [
+    {
+      path: '/login',
+      name: 'login',
+      component: login
+    },
     {
       path: '/',
       component: main,
       children: [
         {path: '', name: 'main', component: index},
+        {path: 'my', name: 'my', component: my, meta: { requiresAuth: true }},
 
         {path: 'search', name: 'result', component: searchResult},
 
         // movie
         {path: 'movie', name: 'movie', component: movie},
+        {path: 'movie/hot', name: 'hotMovies', component: hotMovies},
         {path: 'movie/more', name: 'movieMore', component: baseMore},
         {path: 'movie/subject', name: 'subject', component: movieSubject},
         {path: 'movie/celebrity', name: 'actorInfo', component: actorInfo},
@@ -54,3 +65,19 @@ export default new Router({
     }
   ]
 })
+
+router.beforeEach((to, from, next) => {
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true'
+  
+  if (to.matched.some(record => record.meta.requiresAuth)) {
+    if (!isLoggedIn) {
+      next({ name: 'login' })
+    } else {
+      next()
+    }
+  } else {
+    next()
+  }
+})
+
+export default router

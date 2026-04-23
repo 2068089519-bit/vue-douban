@@ -1,21 +1,81 @@
 <template>
     <div id="movie">
+        <div class="page-header">
+            <div class="header-content">
+                <h1 class="page-title">电影</h1>
+                <p class="page-subtitle">发现好电影，分享好时光</p>
+            </div>
+        </div>
+        
+        <div class="quick-categories">
+            <div class="category-item" @click="goToHot">
+                <div class="category-icon hot"></div>
+                <span class="category-name">影院热映</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon top"></div>
+                <span class="category-name">豆瓣Top250</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon new"></div>
+                <span class="category-name">最新上映</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon classic"></div>
+                <span class="category-name">经典回顾</span>
+            </div>
+        </div>
+        
         <loading :status="loading" />
-        <base-carousel :value="hot" @more='toMore("movHot")' @toSignle="toSignle" />
-        <base-carousel :value="top250" @more='toMore("movTop250")' @toSignle="toSignle" />
-        <base-carousel :value="news" @more='toMore("movNew")' @toSignle="toSignle" />
-        <base-find :finds="finds" />
-        <base-classfiy :classfies="classfies" @toClass="toClass"/>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">影院热映</h2>
+                <span class="section-more" @click="toMore('movHot')">全部 ›</span>
+            </div>
+            <base-carousel :value="hot" @more='toMore("movHot")' @toSignle="toSignle" />
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">豆瓣Top250</h2>
+                <span class="section-more" @click="toMore('movTop250')">全部 ›</span>
+            </div>
+            <base-carousel :value="top250" @more='toMore("movTop250")' @toSignle="toSignle" />
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">最新上映</h2>
+                <span class="section-more" @click="toMore('movNew')">全部 ›</span>
+            </div>
+            <base-carousel :value="news" @more='toMore("movNew")' @toSignle="toSignle" />
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">发现好电影</h2>
+            </div>
+            <base-find :finds="finds" />
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">分类浏览</h2>
+            </div>
+            <base-classfiy :classfies="classfies" @toClass="toClass"/>
+        </div>
+        
         <BaseFooter />
     </div>
 </template>
 
 <script>
-    import Loading from '../base/BaseLoading.vue'  // 加载页面
-    import BaseCarousel from '../base/BaseCarousel.vue'  // 系列电影展示组件
-    import BaseFind from '../base/BaseFind.vue'  // 发现好电影
-    import BaseClassfiy from '../base/BaseClassfiy.vue'  // 底部分类
-    import BaseFooter from '../base/BaseFooter.vue'  // 底部
+    import Loading from '../base/BaseLoading.vue'
+    import BaseCarousel from '../base/BaseCarousel.vue'
+    import BaseFind from '../base/BaseFind.vue'
+    import BaseClassfiy from '../base/BaseClassfiy.vue'
+    import BaseFooter from '../base/BaseFooter.vue'
     import { mapState, mapActions } from 'vuex'
 
     export default {
@@ -63,10 +123,13 @@
                 'movTop250',
                 'movNew'
             ]),  
+            goToHot() {
+                this.$router.push({ name: 'hotMovies' });
+            },
             toMore(typeName) { 
                 this.$router.push({
                     name: 'movieMore',
-                    query: { // 路由传参 
+                    query: {
                         type: 'more',
                         tag: typeName
                     } 
@@ -75,7 +138,7 @@
             toClass(tag) {
                 this.$router.push({
                     name: 'movieMore',
-                    query: { // 路由传参 
+                    query: {
                         type: 'classic',
                         tag
                     } 
@@ -84,7 +147,7 @@
             toSignle(id) {
                 this.$router.push({
                     name: 'subject',
-                    query: { // 路由传参 
+                    query: {
                         id
                     } 
                 })
@@ -96,7 +159,7 @@
                 top250: state => state.movie.top250,
                 news: state => state.movie.news,
             }),
-            loading() {  // 确保请求成功并且内容展示在页面上
+            loading() {
                 if(this.hot.items.length) {
                     this.hot.items.length = 7;
                 }
@@ -123,8 +186,134 @@
 
 <style lang="less">
 #movie {
-    background: #fff;
-    padding-left: 18px;
+    background: linear-gradient(180deg, #e3f2fd 0%, #f5fff6 100%);
+    min-height: 100vh;
+    padding-bottom: 30px;
+    
+    .page-header {
+        background: linear-gradient(135deg, #2384e8 0%, #1a6bc4 100%);
+        padding: 30px 18px;
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            color: #fff;
+            margin: 0 0 6px 0;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .page-subtitle {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            margin: 0;
+            position: relative;
+        }
+    }
+    
+    .quick-categories {
+        display: flex;
+        padding: 16px 12px;
+        gap: 10px;
+        margin-top: -16px;
+        position: relative;
+        z-index: 10;
+        
+        .category-item {
+            flex: 1;
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px 6px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(35, 132, 232, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 24px rgba(35, 132, 232, 0.25);
+            }
+            
+            .category-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+                margin: 0 auto 8px;
+                
+                &.hot {
+                    background: linear-gradient(135deg, #FF6B6B 0%, #EE5A5A 100%);
+                }
+                
+                &.top {
+                    background: linear-gradient(135deg, #FFB800 0%, #FF9500 100%);
+                }
+                
+                &.new {
+                    background: linear-gradient(135deg, #42BD56 0%, #3BA94D 100%);
+                }
+                
+                &.classic {
+                    background: linear-gradient(135deg, #9f7860 0%, #8a6352 100%);
+                }
+            }
+            
+            .category-name {
+                font-size: 11px;
+                color: #333;
+                font-weight: 500;
+            }
+        }
+    }
+    
+    .content-section {
+        padding: 0 18px;
+        margin-top: 20px;
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            
+            .section-title {
+                font-size: 17px;
+                font-weight: 600;
+                color: #333;
+                margin: 0;
+                position: relative;
+                
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: -8px;
+                    top: 4px;
+                    bottom: 4px;
+                    width: 3px;
+                    background: linear-gradient(180deg, #2384e8 0%, #1a6bc4 100%);
+                    border-radius: 2px;
+                }
+            }
+            
+            .section-more {
+                font-size: 13px;
+                color: #2384e8;
+                cursor: pointer;
+            }
+        }
+    }
+    
     h1 {
         height: 24px;
         line-height: 24px;
