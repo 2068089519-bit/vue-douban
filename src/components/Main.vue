@@ -1,40 +1,49 @@
 <template>
     <div id="app">
-        <header id="top-bar" v-show="!showSearch">
-            <div class="left-section">
-                <router-link v-if="!isLoggedIn" to='/login' class="login-btn">登录</router-link>
-                <router-link v-else to='/my' class="my-btn">
-                    <span class="my-icon">{{ userInfo.username ? userInfo.username.charAt(0).toUpperCase() : '我' }}</span>
-                </router-link>
-                <router-link to='/' class="logo"></router-link>
+        <header id="top-bar">
+            <div class="top-bar-inner" :class="{ 'search-active': showSearch }">
+                <div class="left-section" v-show="!showSearch">
+                    <router-link v-if="!isLoggedIn" to='/login' class="login-btn">登录</router-link>
+                    <router-link v-else to='/my' class="my-btn">
+                        <span class="my-icon">{{ userInfo.username ? userInfo.username.charAt(0).toUpperCase() : '我' }}</span>
+                    </router-link>
+                    <router-link to='/' class="logo"></router-link>
+                </div>
+                
+                <div class="search-wrapper" :class="{ expanded: showSearch }">
+                    <div class="search-section" @click="showSearchBar" v-show="!showSearch">
+                        <span class="search-icon"></span>
+                        <span class="search-placeholder">搜索电影、图书、音乐</span>
+                    </div>
+                    
+                    <div class="search-input-section" v-show="showSearch">
+                        <button class="back-btn" @click="hideSearchBar">
+                            <span class="arrow">←</span>
+                        </button>
+                        <div class="search-input-wrapper">
+                            <span class="search-input-icon"></span>
+                            <input 
+                                type="text" 
+                                v-model="searchText" 
+                                placeholder="搜索电影、图书、音乐"
+                                @keyup.enter="doSearch"
+                                ref="searchInput"
+                                autofocus
+                            />
+                            <span v-if="searchText" class="clear-btn" @click="searchText = ''">×</span>
+                        </div>
+                        <button class="search-btn" @click="doSearch" v-if="searchText.trim()">搜索</button>
+                    </div>
+                </div>
+                
+                <nav class="nav-section" v-show="!showSearch">
+                    <router-link to='/movie' class='nav-item' :class="{ active: $route.name === 'movie' }">电影</router-link>
+                    <router-link to='/book' class='nav-item' :class="{ active: $route.name === 'book' }">图书</router-link>
+                    <router-link to='/music' class='nav-item' :class="{ active: $route.name === 'music' }">音乐</router-link>
+                    <router-link to='/my' class='nav-item' :class="{ active: $route.name === 'my' }">我的</router-link>
+                </nav>
             </div>
-            <div class="search-section" @click="showSearchBar">
-                <span class="search-icon"></span>
-                <span class="search-placeholder">搜索电影、图书、音乐</span>
-            </div>
-            <nav class="nav-section">
-                <router-link to='/movie' class='nav-item' :class="{ active: $route.name === 'movie' }">电影</router-link>
-                <router-link to='/book' class='nav-item' :class="{ active: $route.name === 'book' }">图书</router-link>
-                <router-link to='/music' class='nav-item' :class="{ active: $route.name === 'music' }">音乐</router-link>
-                <router-link to='/my' class='nav-item' :class="{ active: $route.name === 'my' }">我的</router-link>
-            </nav>
         </header>
-        
-        <div class="search-bar" v-show="showSearch">
-            <div class="search-input-wrapper">
-                <span class="search-input-icon"></span>
-                <input 
-                    type="text" 
-                    v-model="searchText" 
-                    placeholder="搜索电影、图书、音乐"
-                    @keyup.enter="doSearch"
-                    ref="searchInput"
-                    autofocus
-                />
-                <span v-if="searchText" class="clear-btn" @click="searchText = ''">×</span>
-            </div>
-            <button class="cancel-btn" @click="hideSearchBar">取消</button>
-        </div>
         
         <router-view class="view" />
     </div>
@@ -55,9 +64,16 @@ export default {
     },
     created() {
         this.$store.dispatch('checkLogin')
+        this.preloadData()
     },
     methods: {
         ...mapActions(['checkLogin']),
+        preloadData() {
+            this.$store.dispatch('movHot')
+            this.$store.dispatch('movTop250')
+            this.$store.dispatch('bookTag', '情感')
+            this.$store.dispatch('musicTag', '经典')
+        },
         showSearchBar() {
             this.showSearch = true
             this.$nextTick(() => {
@@ -94,22 +110,32 @@ export default {
         max-width: 540px;
         margin: 0 auto;
         height: 50px; 
-        padding: 8px 12px; 
         background: linear-gradient(135deg, #42BD56 0%, #3BA94D 100%);
         box-sizing: border-box;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         position: fixed;
         top: 0;
         left: 50%;
         transform: translateX(-50%);
         z-index: 100;
+        transition: height 0.3s ease;
+        
+        .top-bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+            
+            &.search-active {
+                padding: 8px 12px;
+            }
+        }
         
         .left-section {
             display: flex;
             align-items: center;
+            flex-shrink: 0;
             
             .login-btn {
                 padding: 6px 14px;
@@ -154,41 +180,136 @@ export default {
             }
         }
         
-        .search-section {
+        .search-wrapper {
             flex: 1;
-            max-width: 200px;
-            height: 32px;
-            margin: 0 12px;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            padding: 0 12px;
-            cursor: pointer;
             transition: all 0.3s ease;
             
-            &:hover {
-                background: #fff;
+            &.expanded {
+                flex: 1;
             }
             
-            .search-icon {
-                width: 16px;
-                height: 16px;
-                background: url(/static/img/search2.png) no-repeat center;
-                background-size: contain;
-                margin-right: 8px;
-                opacity: 0.6;
+            .search-section {
+                height: 32px;
+                margin: 0 12px;
+                background: rgba(255, 255, 255, 0.9);
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                padding: 0 12px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                
+                &:hover {
+                    background: #fff;
+                }
+                
+                .search-icon {
+                    width: 16px;
+                    height: 16px;
+                    background: url(/static/img/search2.png) no-repeat center;
+                    background-size: contain;
+                    margin-right: 8px;
+                    opacity: 0.6;
+                }
+                
+                .search-placeholder {
+                    font-size: 13px;
+                    color: #999;
+                }
             }
             
-            .search-placeholder {
-                font-size: 13px;
-                color: #999;
+            .search-input-section {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                
+                .back-btn {
+                    width: 32px;
+                    height: 32px;
+                    background: rgba(255, 255, 255, 0.2);
+                    border: none;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    padding: 0;
+                    
+                    .arrow {
+                        font-size: 18px;
+                        color: #fff;
+                        font-weight: bold;
+                    }
+                }
+                
+                .search-input-wrapper {
+                    flex: 1;
+                    height: 34px;
+                    background: #fff;
+                    border-radius: 17px;
+                    display: flex;
+                    align-items: center;
+                    padding: 0 12px;
+                    
+                    .search-input-icon {
+                        width: 16px;
+                        height: 16px;
+                        background: url(/static/img/search2.png) no-repeat center;
+                        background-size: contain;
+                        margin-right: 8px;
+                        opacity: 0.5;
+                    }
+                    
+                    input {
+                        flex: 1;
+                        height: 100%;
+                        border: none;
+                        background: transparent;
+                        font-size: 14px;
+                        color: #333;
+                        outline: none;
+                        
+                        &::placeholder {
+                            color: #999;
+                        }
+                    }
+                    
+                    .clear-btn {
+                        width: 18px;
+                        height: 18px;
+                        border-radius: 50%;
+                        background: #ccc;
+                        color: #fff;
+                        font-size: 12px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        line-height: 1;
+                    }
+                }
+                
+                .search-btn {
+                    padding: 6px 14px;
+                    background: rgba(255, 255, 255, 0.2);
+                    border: 1px solid rgba(255, 255, 255, 0.5);
+                    border-radius: 16px;
+                    color: #fff;
+                    font-size: 13px;
+                    cursor: pointer;
+                    white-space: nowrap;
+                    
+                    &:hover {
+                        background: rgba(255, 255, 255, 0.3);
+                    }
+                }
             }
         }
         
         .nav-section {
             display: flex;
             align-items: center;
+            flex-shrink: 0;
             
             .nav-item {
                 font-size: 14px;
@@ -220,79 +341,6 @@ export default {
                     color: #fff;
                 }
             }
-        }
-    }
-    
-    .search-bar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 50px;
-        background: linear-gradient(135deg, #42BD56 0%, #3BA94D 100%);
-        display: flex;
-        align-items: center;
-        padding: 8px 12px;
-        z-index: 200;
-        max-width: 540px;
-        margin: 0 auto;
-        left: 50%;
-        transform: translateX(-50%);
-        
-        .search-input-wrapper {
-            flex: 1;
-            height: 34px;
-            background: #fff;
-            border-radius: 17px;
-            display: flex;
-            align-items: center;
-            padding: 0 12px;
-            margin-right: 10px;
-            
-            .search-input-icon {
-                width: 16px;
-                height: 16px;
-                background: url(/static/img/search2.png) no-repeat center;
-                background-size: contain;
-                margin-right: 8px;
-                opacity: 0.5;
-            }
-            
-            input {
-                flex: 1;
-                height: 100%;
-                border: none;
-                background: transparent;
-                font-size: 14px;
-                color: #333;
-                outline: none;
-                
-                &::placeholder {
-                    color: #999;
-                }
-            }
-            
-            .clear-btn {
-                width: 20px;
-                height: 20px;
-                border-radius: 50%;
-                background: #ccc;
-                color: #fff;
-                font-size: 14px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-            }
-        }
-        
-        .cancel-btn {
-            padding: 6px 0;
-            background: transparent;
-            border: none;
-            color: #fff;
-            font-size: 14px;
-            cursor: pointer;
         }
     }
     

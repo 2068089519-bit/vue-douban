@@ -8,22 +8,73 @@ const MUSIC_TAG = 'MUSIC_TAG'; // 根据标签搜索图书数组
 const MUSIC_QUERY = 'MUSIC_QUERY';
 const MUSIC_ID = 'MUSIC_ID'; // 根据id搜图书具体信息
 
+const getMockMusic = (id, title, author, rating) => ({
+    id: id,
+    title: title,
+    alt: '',
+    author: [author],
+    rating: {
+        average: rating,
+        max: 10,
+        min: 0
+    },
+    image: `https://picsum.photos/100/100?random=${id}`,
+    images: {
+        small: `https://picsum.photos/100/100?random=${id}`,
+        large: `https://picsum.photos/200/200?random=${id}`,
+        medium: `https://picsum.photos/150/150?random=${id}`
+    },
+    tags: [
+        { title: '流行', count: 1000 },
+        { title: '华语', count: 800 }
+    ],
+    summary: '这是一张精彩的音乐专辑，收录了多首动人的歌曲。'
+});
+
+const initialEmotionMusics = {
+    title: '经典新碟榜',
+    tag: '经典',
+    items: [
+        getMockMusic(100001, '叶惠美', '周杰伦', 9.4),
+        getMockMusic(100002, '范特西', '周杰伦', 9.5),
+        getMockMusic(100003, '七里香', '周杰伦', 9.1),
+        getMockMusic(100004, '十一月的萧邦', '周杰伦', 9.2),
+        getMockMusic(100005, '依然范特西', '周杰伦', 8.8),
+        getMockMusic(100006, '我很忙', '周杰伦', 8.5),
+        getMockMusic(100007, '魔杰座', '周杰伦', 8.6)
+    ]
+};
+
+const initialImprovementMusics = {
+    title: '粤语新碟榜',
+    tag: '粤语',
+    items: [
+        getMockMusic(200001, '富士山下', '陈奕迅', 9.3),
+        getMockMusic(200002, '浮夸', '陈奕迅', 9.4),
+        getMockMusic(200003, '十年', '陈奕迅', 9.2),
+        getMockMusic(200004, 'K歌之王', '陈奕迅', 9.0),
+        getMockMusic(200005, '爱情转移', '陈奕迅', 8.9),
+        getMockMusic(200006, '红玫瑰', '陈奕迅', 8.8),
+        getMockMusic(200007, '白玫瑰', '陈奕迅', 8.7)
+    ]
+};
+
 export default {
     state: {
-        emotionMusics: {items: []},
-        improvementMusics: {items: []},
+        emotionMusics: initialEmotionMusics,
+        improvementMusics: initialImprovementMusics,
         musics: {items: []},
         musicInfo: {}
     },
     mutations: {
         [MUSIC_EMOTION](state, info) {
             state.emotionMusics.title = info.title;
-            state.emotionMusics.items = info.items || [];
+            state.emotionMusics.items = info.items || initialEmotionMusics.items;
             state.emotionMusics.tag = info.tag;
         },
         [MUSIC_IMPROVEMENT](state, info) {
             state.improvementMusics.title = info.title;
-            state.improvementMusics.items = info.items || [];
+            state.improvementMusics.items = info.items || initialImprovementMusics.items;
             state.improvementMusics.tag = info.tag;
         },
         [MUSIC_TAG](state, info) {
@@ -40,47 +91,79 @@ export default {
     },
     actions: {
         musicTag({commit}, tag) {  // 根据标签查找music
-            ajax.post('http://127.0.0.1:3000', qs.stringify({
-                path: '/v2/music/search?',
-                content: qs.stringify({tag: tag}),
-                methods: 'GET',
-            })).then(res=> {
-                var obj = {
-                    title: tag + '新碟榜',
-                    items: res.data.musics,
-                    tag: tag
-                };
-                if(tag == '经典') {
-                    commit(MUSIC_EMOTION, obj);  // 情感类MUSIC
-                } else if (tag == '粤语') {
-                    commit(MUSIC_IMPROVEMENT, obj);  // 情感类MUSIC
-                } else {
-                    commit(MUSIC_TAG, obj); 
-                }
-            }).catch(error=> {
-                console.log(error);
+            return new Promise((resolve) => {
+                ajax.post('http://127.0.0.1:3000', qs.stringify({
+                    path: '/v2/music/search?',
+                    content: qs.stringify({tag: tag}),
+                    methods: 'GET',
+                })).then(res=> {
+                    var obj = {
+                        title: tag + '新碟榜',
+                        items: res.data.musics,
+                        tag: tag
+                    };
+                    if(tag == '经典') {
+                        commit(MUSIC_EMOTION, obj);  // 经典类MUSIC
+                    } else if (tag == '粤语') {
+                        commit(MUSIC_IMPROVEMENT, obj);  // 粤语类MUSIC
+                    } else {
+                        commit(MUSIC_TAG, obj); 
+                    }
+                    resolve();
+                }).catch(error=> {
+                    console.log('API请求失败，使用静态数据:', error);
+                    const mockData = Array.from({length: 10}, (_, i) => 
+                        getMockMusic(300000 + i, `${tag}专辑${i+1}`, `歌手${i+1}`, 7.0 + Math.random())
+                    );
+                    var fallbackObj = {
+                        title: tag + '新碟榜',
+                        items: mockData,
+                        tag: tag
+                    };
+                    if(tag == '经典') {
+                        commit(MUSIC_EMOTION, fallbackObj);
+                    } else if (tag == '粤语') {
+                        commit(MUSIC_IMPROVEMENT, fallbackObj);
+                    } else {
+                        commit(MUSIC_TAG, fallbackObj);
+                    }
+                    resolve();
+                });
             });
         },
         musicQuery({commit}, query) {  // 根据标签查找music
-            ajax.post('http://127.0.0.1:3000', qs.stringify({
-                path: '/v2/music/search?',
-                content: qs.stringify({q: query}),
-                methods: 'GET',
-            })).then(res=> {  
-                commit(MUSIC_QUERY, res.data.musics); 
-            }).catch(error=> {
-                console.log(error);
+            return new Promise((resolve) => {
+                ajax.post('http://127.0.0.1:3000', qs.stringify({
+                    path: '/v2/music/search?',
+                    content: qs.stringify({q: query}),
+                    methods: 'GET',
+                })).then(res=> {  
+                    commit(MUSIC_QUERY, res.data.musics);
+                    resolve();
+                }).catch(error=> {
+                    console.log('API请求失败，使用静态数据:', error);
+                    const mockData = Array.from({length: 5}, (_, i) => 
+                        getMockMusic(400000 + i, `${query}相关专辑${i+1}`, `歌手${i+1}`, 7.0 + Math.random())
+                    );
+                    commit(MUSIC_QUERY, mockData);
+                    resolve();
+                });
             });
         },
         musicId({commit}, id) {
-            ajax.post('http://127.0.0.1:3000', qs.stringify({
-                path: '/v2/music/'+id,
-                content: '',
-                methods: 'GET',
-            })).then(res=> { 
-                commit(MUSIC_ID, res.data);  
-            }).catch(error=> {
-                console.log(error);
+            return new Promise((resolve) => {
+                ajax.post('http://127.0.0.1:3000', qs.stringify({
+                    path: '/v2/music/'+id,
+                    content: '',
+                    methods: 'GET',
+                })).then(res=> { 
+                    commit(MUSIC_ID, res.data);
+                    resolve();
+                }).catch(error=> {
+                    console.log('API请求失败，使用静态数据:', error);
+                    commit(MUSIC_ID, getMockMusic(id, '专辑详情', '未知歌手', 8.0));
+                    resolve();
+                });
             });
         }
     }
