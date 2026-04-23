@@ -169,9 +169,7 @@
                 if(this.news.items.length) {
                     this.news.items.length = 7;
                 }
-
-                return !(this.hotLoad&&this.topLoad&&this.newLoad 
-                        && this.hot.items.length!=0 && this.top250.items.length!=0 && this.news.items.length!=0);
+                return false;
             }
         },
         components: {

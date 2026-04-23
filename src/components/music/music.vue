@@ -206,8 +206,7 @@
                 if(this.improvement.items.length) {
                     this.improvement.items.length = 7;
                 }
-                return !(this.emotionLoad && this.improvementLoad
-                            && this.emotion.items.length!=0 && this.improvement.items.length!=0);
+                return false;
             }
         },
         components: {
