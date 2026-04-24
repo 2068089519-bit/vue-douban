@@ -36,7 +36,7 @@
             <div class="featured-list">
                 <div class="featured-item" v-for="book in featuredBooks" :key="book.id">
                     <div class="book-cover">
-                        <img :src="book.cover" :alt="book.title" class="cover-img"/>
+                        <img :src="book.cover" :alt="book.title" class="cover-img" @error="handleImageError"/>
                         <div class="rating-badge" v-if="book.rating">
                             <span class="rating">{{ book.rating }}</span>
                         </div>
@@ -150,6 +150,9 @@
         },
         methods: {
             ...mapActions(['bookTag', 'bookId']),
+            handleImageError(event) {
+                event.target.src = '/static/preview/book.png';
+            },
             toMore(tag) {
                 this.$router.push({
                     name: 'bookMore',

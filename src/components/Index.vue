@@ -38,7 +38,7 @@
             <div class="hot-items">
                 <div class="hot-item" v-for="item in hotItems" :key="item.id">
                     <div class="item-poster">
-                        <img :src="item.poster" :alt="item.title" class="poster-img"/>
+                        <img :src="item.poster" :alt="item.title" class="poster-img" @error="handleImageError"/>
                         <div class="rating-tag" v-if="item.rating">
                             <span class="rating-text">{{ item.rating }}</span>
                         </div>
@@ -59,7 +59,7 @@
             <div class="news-list">
                 <div class="news-card" v-for="news in newss" :key="news.id">
                     <div class="news-image">
-                        <img :src="news.image" :alt="news.title" class="news-img"/>
+                        <img :src="news.image" :alt="news.title" class="news-img" @error="handleImageError"/>
                     </div>
                     <div class="news-content">
                         <h3 class="news-title">{{ news.title }}</h3>
@@ -178,6 +178,9 @@ export default {
     methods: {
         toTop() {
             window.scrollTo(0, 0);
+        },
+        handleImageError(event) {
+            event.target.src = '/static/preview/index.png';
         },
         goTo(route) {
             this.$router.push({ name: route });
