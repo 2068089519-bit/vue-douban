@@ -66,7 +66,7 @@
                     <span class="list-text">账号设置</span>
                     <span class="list-arrow">›</span>
                 </div>
-                <div class="menu-list-item">
+                <div class="menu-list-item" @click="goToAbout">
                     <div class="list-icon about-icon"></div>
                     <span class="list-text">关于我们</span>
                     <span class="list-arrow">›</span>
@@ -107,6 +107,9 @@ export default {
         },
         goTo(route) {
             this.$router.push({ name: route })
+        },
+        goToAbout() {
+            this.$router.push({ name: 'about' })
         }
     }
 }

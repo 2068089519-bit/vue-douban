@@ -33,7 +33,7 @@
         <div class="section">
             <div class="section-header">
                 <h2 class="section-title">热门推荐</h2>
-                <span class="section-more">更多 ›</span>
+                <span class="section-more" @click="goToHotMore">更多 ›</span>
             </div>
             <div class="hot-items">
                 <div class="hot-item" v-for="item in hotItems" :key="item.id">
@@ -102,7 +102,7 @@ export default {
                     category: '电影',
                     categoryColor: '#2384e8',
                     rating: '8.3',
-                    poster: 'https://picsum.photos/200/280?random=1'
+                    poster: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2886966648.jpg'
                 },
                 {
                     id: 2,
@@ -111,7 +111,7 @@ export default {
                     category: '图书',
                     categoryColor: '#9f7860',
                     rating: '9.4',
-                    poster: 'https://picsum.photos/200/280?random=2'
+                    poster: 'https://img9.doubanio.com/view/subject/s/public/s1072305.jpg'
                 },
                 {
                     id: 3,
@@ -120,7 +120,7 @@ export default {
                     category: '音乐',
                     categoryColor: '#E4A813',
                     rating: '9.2',
-                    poster: 'https://picsum.photos/200/280?random=3'
+                    poster: 'https://img9.doubanio.com/view/subject/s/public/s1322317.jpg'
                 },
                 {
                     id: 4,
@@ -129,7 +129,7 @@ export default {
                     category: '电影',
                     categoryColor: '#2384e8',
                     rating: '7.8',
-                    poster: 'https://picsum.photos/200/280?random=4'
+                    poster: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2874006092.jpg'
                 }
             ],
             newss: [
@@ -140,7 +140,7 @@ export default {
                     name: '影评人小王',
                     source: '电影资讯',
                     sourceColor: '#2384e8',
-                    image: 'https://picsum.photos/200/200?random=5'
+                    image: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2886966648.jpg'
                 },
                 {
                     id: 1,
@@ -149,7 +149,7 @@ export default {
                     name: '读书人小李',
                     source: '读书分享',
                     sourceColor: '#9f7860',
-                    image: 'https://picsum.photos/200/200?random=6'
+                    image: 'https://img9.doubanio.com/view/subject/s/public/s1072305.jpg'
                 },
                 {
                     id: 2,
@@ -158,7 +158,7 @@ export default {
                     name: '音乐达人小张',
                     source: '音乐评论',
                     sourceColor: '#E4A813',
-                    image: 'https://picsum.photos/200/200?random=7'
+                    image: 'https://img9.doubanio.com/view/subject/s/public/s1322317.jpg'
                 },
                 {
                     id: 3,
@@ -167,7 +167,7 @@ export default {
                     name: '编辑小陈',
                     source: '年度盘点',
                     sourceColor: '#42BD56',
-                    image: 'https://picsum.photos/200/200?random=8'
+                    image: 'https://img9.doubanio.com/view/subject/s/public/s29708471.jpg'
                 }
             ] 
         };
@@ -184,6 +184,9 @@ export default {
         },
         goToHotMovies() {
             this.$router.push({ name: 'hotMovies' });
+        },
+        goToHotMore() {
+            this.$router.push({ name: 'hotMore' });
         }
     }
 }

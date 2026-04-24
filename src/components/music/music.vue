@@ -108,7 +108,7 @@
                         rating: '9.2',
                         tag: '华语流行',
                         tagColor: '#E4A813',
-                        cover: 'https://picsum.photos/200/280?random=31'
+                        cover: 'https://img9.doubanio.com/view/subject/s/public/s1322317.jpg'
                     },
                     {
                         id: 2,
@@ -117,7 +117,7 @@
                         rating: '9.5',
                         tag: '经典专辑',
                         tagColor: '#E4A813',
-                        cover: 'https://picsum.photos/200/280?random=32'
+                        cover: 'https://img9.doubanio.com/view/subject/s/public/s1322308.jpg'
                     },
                     {
                         id: 3,
@@ -126,7 +126,7 @@
                         rating: '9.4',
                         tag: '华语金曲',
                         tagColor: '#E4A813',
-                        cover: 'https://picsum.photos/200/280?random=33'
+                        cover: 'https://img9.doubanio.com/view/subject/s/public/s1322313.jpg'
                     },
                     {
                         id: 4,
@@ -135,7 +135,7 @@
                         rating: '9.1',
                         tag: '流行经典',
                         tagColor: '#E4A813',
-                        cover: 'https://picsum.photos/200/280?random=34'
+                        cover: 'https://img9.doubanio.com/view/subject/s/public/s1322320.jpg'
                     }
                 ],
                 classfies: {
@@ -221,12 +221,12 @@
 
 <style lang="less">
 #music {
-    background: linear-gradient(180deg, #fff9e6 0%, #f5fff6 100%);
+    background: linear-gradient(180deg, #fff8e1 0%, #f5fff6 100%);
     min-height: 100vh;
     padding-bottom: 30px;
     
     .page-header {
-        background: linear-gradient(135deg, #E4A813 0%, #c48e0f 100%);
+        background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
         padding: 30px 18px;
         position: relative;
         overflow: hidden;
@@ -252,7 +252,7 @@
         
         .page-subtitle {
             font-size: 13px;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.9);
             margin: 0;
             position: relative;
         }
@@ -272,13 +272,13 @@
             border-radius: 12px;
             padding: 12px 6px;
             text-align: center;
-            box-shadow: 0 4px 16px rgba(228, 168, 19, 0.15);
+            box-shadow: 0 4px 16px rgba(255, 179, 0, 0.12);
             cursor: pointer;
             transition: all 0.3s ease;
             
             &:hover {
                 transform: translateY(-3px);
-                box-shadow: 0 6px 24px rgba(228, 168, 19, 0.25);
+                box-shadow: 0 6px 24px rgba(255, 179, 0, 0.2);
             }
             
             .category-icon {
@@ -288,25 +288,25 @@
                 margin: 0 auto 8px;
                 
                 &.pop {
-                    background: linear-gradient(135deg, #E4A813 0%, #c48e0f 100%);
+                    background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
                 }
                 
                 &.rock {
-                    background: linear-gradient(135deg, #FF6B6B 0%, #EE5A5A 100%);
+                    background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
                 }
                 
                 &.classical {
-                    background: linear-gradient(135deg, #9f7860 0%, #8a6352 100%);
+                    background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%);
                 }
                 
                 &.indie {
-                    background: linear-gradient(135deg, #42BD56 0%, #3BA94D 100%);
+                    background: linear-gradient(135deg, #43a047 0%, #388e3c 100%);
                 }
             }
             
             .category-name {
                 font-size: 11px;
-                color: #333;
+                color: #424242;
                 font-weight: 500;
             }
         }
@@ -325,7 +325,7 @@
             .section-title {
                 font-size: 17px;
                 font-weight: 600;
-                color: #333;
+                color: #424242;
                 margin: 0;
                 position: relative;
                 
@@ -336,14 +336,14 @@
                     top: 4px;
                     bottom: 4px;
                     width: 3px;
-                    background: linear-gradient(180deg, #E4A813 0%, #c48e0f 100%);
+                    background: linear-gradient(180deg, #ffb300 0%, #ff8f00 100%);
                     border-radius: 2px;
                 }
             }
             
             .section-more {
                 font-size: 13px;
-                color: #E4A813;
+                color: #ffb300;
                 cursor: pointer;
             }
         }
@@ -358,13 +358,13 @@
                 background: #fff;
                 border-radius: 12px;
                 overflow: hidden;
-                box-shadow: 0 2px 12px rgba(228, 168, 19, 0.1);
+                box-shadow: 0 2px 12px rgba(255, 179, 0, 0.08);
                 cursor: pointer;
                 transition: all 0.3s ease;
                 
                 &:hover {
                     transform: translateY(-2px);
-                    box-shadow: 0 4px 20px rgba(228, 168, 19, 0.15);
+                    box-shadow: 0 4px 20px rgba(255, 179, 0, 0.15);
                     
                     .play-overlay {
                         opacity: 1;
@@ -408,7 +408,7 @@
                             align-items: center;
                             justify-content: center;
                             font-size: 20px;
-                            color: #E4A813;
+                            color: #ffb300;
                             padding-left: 4px;
                         }
                     }
@@ -417,7 +417,7 @@
                         position: absolute;
                         top: 8px;
                         right: 8px;
-                        background: linear-gradient(135deg, #FFB800 0%, #FF9500 100%);
+                        background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
                         padding: 2px 6px;
                         border-radius: 4px;
                         z-index: 1;
@@ -436,7 +436,7 @@
                     .album-title {
                         font-size: 14px;
                         font-weight: 500;
-                        color: #333;
+                        color: #424242;
                         margin: 0 0 2px 0;
                         overflow: hidden;
                         text-overflow: ellipsis;
@@ -445,7 +445,7 @@
                     
                     .album-artist {
                         font-size: 12px;
-                        color: #999;
+                        color: #757575;
                         margin: 0 0 6px 0;
                     }
                     
@@ -474,7 +474,7 @@
             .section-title {
                 font-size: 17px;
                 font-weight: 600;
-                color: #333;
+                color: #424242;
                 margin: 0;
                 position: relative;
                 
@@ -485,14 +485,14 @@
                     top: 4px;
                     bottom: 4px;
                     width: 3px;
-                    background: linear-gradient(180deg, #E4A813 0%, #c48e0f 100%);
+                    background: linear-gradient(180deg, #ffb300 0%, #ff8f00 100%);
                     border-radius: 2px;
                 }
             }
             
             .section-more {
                 font-size: 13px;
-                color: #E4A813;
+                color: #ffb300;
                 cursor: pointer;
             }
         }

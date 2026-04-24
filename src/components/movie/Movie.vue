@@ -184,12 +184,12 @@
 
 <style lang="less">
 #movie {
-    background: linear-gradient(180deg, #e3f2fd 0%, #f5fff6 100%);
+    background: linear-gradient(180deg, #f0f8ff 0%, #f5fff6 100%);
     min-height: 100vh;
     padding-bottom: 30px;
     
     .page-header {
-        background: linear-gradient(135deg, #2384e8 0%, #1a6bc4 100%);
+        background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
         padding: 30px 18px;
         position: relative;
         overflow: hidden;
@@ -215,7 +215,7 @@
         
         .page-subtitle {
             font-size: 13px;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.9);
             margin: 0;
             position: relative;
         }
@@ -235,13 +235,13 @@
             border-radius: 12px;
             padding: 12px 6px;
             text-align: center;
-            box-shadow: 0 4px 16px rgba(35, 132, 232, 0.15);
+            box-shadow: 0 4px 16px rgba(30, 136, 229, 0.12);
             cursor: pointer;
             transition: all 0.3s ease;
             
             &:hover {
                 transform: translateY(-3px);
-                box-shadow: 0 6px 24px rgba(35, 132, 232, 0.25);
+                box-shadow: 0 6px 24px rgba(30, 136, 229, 0.2);
             }
             
             .category-icon {
@@ -251,25 +251,25 @@
                 margin: 0 auto 8px;
                 
                 &.hot {
-                    background: linear-gradient(135deg, #FF6B6B 0%, #EE5A5A 100%);
+                    background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
                 }
                 
                 &.top {
-                    background: linear-gradient(135deg, #FFB800 0%, #FF9500 100%);
+                    background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
                 }
                 
                 &.new {
-                    background: linear-gradient(135deg, #42BD56 0%, #3BA94D 100%);
+                    background: linear-gradient(135deg, #43a047 0%, #388e3c 100%);
                 }
                 
                 &.classic {
-                    background: linear-gradient(135deg, #9f7860 0%, #8a6352 100%);
+                    background: linear-gradient(135deg, #8d6e63 0%, #795548 100%);
                 }
             }
             
             .category-name {
                 font-size: 11px;
-                color: #333;
+                color: #424242;
                 font-weight: 500;
             }
         }
@@ -288,7 +288,7 @@
             .section-title {
                 font-size: 17px;
                 font-weight: 600;
-                color: #333;
+                color: #424242;
                 margin: 0;
                 position: relative;
                 
@@ -299,14 +299,14 @@
                     top: 4px;
                     bottom: 4px;
                     width: 3px;
-                    background: linear-gradient(180deg, #2384e8 0%, #1a6bc4 100%);
+                    background: linear-gradient(180deg, #1e88e5 0%, #1565c0 100%);
                     border-radius: 2px;
                 }
             }
             
             .section-more {
                 font-size: 13px;
-                color: #2384e8;
+                color: #1e88e5;
                 cursor: pointer;
             }
         }

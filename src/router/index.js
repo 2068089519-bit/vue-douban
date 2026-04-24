@@ -11,6 +11,7 @@ import actorInfo from '@/components/movie/MovieActorInfo'
 import hotMovies from '@/components/movie/HotMovies'
 
 import baseMore from '@/components/base/BaseMore';
+import hotMore from '@/components/base/HotMore';
 
 import book from '@/components/book/Book';
 import bookMore from '@/components/book/BookMore';
@@ -23,6 +24,7 @@ import searchResult from '@/components/searchResult'
 
 import login from '@/components/user/Login'
 import my from '@/components/user/My'
+import about from '@/components/user/About'
 
 Vue.use(Router);
 
@@ -38,7 +40,9 @@ const router = new Router({
       component: main,
       children: [
         {path: '', name: 'main', component: index},
+        {path: 'hotMore', name: 'hotMore', component: hotMore},
         {path: 'my', name: 'my', component: my, meta: { requiresAuth: true }},
+        {path: 'about', name: 'about', component: about},
 
         {path: 'search', name: 'result', component: searchResult},
 
@@ -69,14 +73,18 @@ const router = new Router({
 router.beforeEach((to, from, next) => {
   const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true'
   
-  if (to.matched.some(record => record.meta.requiresAuth)) {
+  if (to.name === 'login') {
+    if (isLoggedIn) {
+      next({ name: 'main' })
+    } else {
+      next()
+    }
+  } else {
     if (!isLoggedIn) {
       next({ name: 'login' })
     } else {
       next()
     }
-  } else {
-    next()
   }
 })
 
