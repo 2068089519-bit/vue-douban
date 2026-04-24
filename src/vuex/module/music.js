@@ -8,28 +8,109 @@ const MUSIC_TAG = 'MUSIC_TAG'; // 根据标签搜索图书数组
 const MUSIC_QUERY = 'MUSIC_QUERY';
 const MUSIC_ID = 'MUSIC_ID'; // 根据id搜图书具体信息
 
-const getMockMusic = (id, title, author, rating) => ({
-    id: id,
-    title: title,
-    alt: '',
-    author: [author],
-    rating: {
-        average: rating,
-        max: 10,
-        min: 0
+const musicCoverMap = {
+    '叶惠美': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1076143.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1076143.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1076143.jpg'
     },
-    image: `https://picsum.photos/100/100?random=${id}`,
-    images: {
+    '范特西': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1076142.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1076142.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1076142.jpg'
+    },
+    '七里香': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1076144.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1076144.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1076144.jpg'
+    },
+    '十一月的萧邦': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1326283.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1326283.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1326283.jpg'
+    },
+    '依然范特西': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1676705.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1676705.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1676705.jpg'
+    },
+    '我很忙': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s2924560.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s2924560.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s2924560.jpg'
+    },
+    '魔杰座': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s3359869.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s3359869.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s3359869.jpg'
+    },
+    '富士山下': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1360777.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1360777.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1360777.jpg'
+    },
+    '浮夸': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1105146.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1105146.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1105146.jpg'
+    },
+    '十年': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1105142.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1105142.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1105142.jpg'
+    },
+    'K歌之王': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1105143.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1105143.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1105143.jpg'
+    },
+    '爱情转移': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1360778.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1360778.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1360778.jpg'
+    },
+    '红玫瑰': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1105145.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1105145.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1105145.jpg'
+    },
+    '白玫瑰': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1105144.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1105144.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1105144.jpg'
+    }
+};
+
+const getMockMusic = (id, title, author, rating) => {
+    const cover = musicCoverMap[title] || {
         small: `https://picsum.photos/100/100?random=${id}`,
-        large: `https://picsum.photos/200/200?random=${id}`,
-        medium: `https://picsum.photos/150/150?random=${id}`
-    },
-    tags: [
-        { title: '流行', count: 1000 },
-        { title: '华语', count: 800 }
-    ],
-    summary: '这是一张精彩的音乐专辑，收录了多首动人的歌曲。'
-});
+        medium: `https://picsum.photos/150/150?random=${id}`,
+        large: `https://picsum.photos/200/200?random=${id}`
+    };
+    
+    return {
+        id: id,
+        title: title,
+        alt: '',
+        author: [author],
+        rating: {
+            average: rating,
+            max: 10,
+            min: 0
+        },
+        image: cover.medium,
+        images: {
+            small: cover.small,
+            large: cover.large,
+            medium: cover.medium
+        },
+        tags: [
+            { title: '流行', count: 1000 },
+            { title: '华语', count: 800 }
+        ],
+        summary: '这是一张精彩的音乐专辑，收录了多首动人的歌曲。'
+    };
+};
 
 const initialEmotionMusics = {
     title: '经典新碟榜',

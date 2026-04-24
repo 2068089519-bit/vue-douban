@@ -8,30 +8,106 @@ const BOOK_TAG = 'BOOK_TAG'; // 根据标签搜索图书数组
 const BOOK_QUERY = 'BOOK_QUERY'; // 根据关键字搜索图书数组
 const BOOK_ID = 'BOOK_ID'; // 根据id搜图书具体信息
 
-const getMockBook = (id, title, author, rating, pubdate) => ({
-    id: id,
-    title: title,
-    subtitle: '',
-    author: [author],
-    publisher: '出版社',
-    pubdate: pubdate,
-    rating: {
-        average: rating,
-        max: 10,
-        min: 0
+const bookCoverMap = {
+    '活着': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1072305.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1072305.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1072305.jpg'
     },
-    image: `https://picsum.photos/100/140?random=${id}`,
-    images: {
+    '百年孤独': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s29708471.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s29708471.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s29708471.jpg'
+    },
+    '追风筝的人': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1727290.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1727290.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1727290.jpg'
+    },
+    '挪威的森林': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1008915.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1008915.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1008915.jpg'
+    },
+    '围城': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1008913.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1008913.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1008913.jpg'
+    },
+    '平凡的世界': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1244009.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1244009.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1244009.jpg'
+    },
+    '解忧杂货店': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s25899996.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s25899996.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s25899996.jpg'
+    },
+    '小王子': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1237350.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1237350.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1237350.jpg'
+    },
+    '牧羊少年奇幻之旅': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1292269.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1292269.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1292269.jpg'
+    },
+    '人类简史': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s27645671.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s27645671.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s27645671.jpg'
+    },
+    '未来简史': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s29303611.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s29303611.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s29303611.jpg'
+    },
+    '思考，快与慢': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s1107553.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s1107553.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s1107553.jpg'
+    },
+    '穷查理宝典': {
+        small: 'https://img9.doubanio.com/view/subject/s/public/s26795864.jpg',
+        medium: 'https://img9.doubanio.com/view/subject/m/public/s26795864.jpg',
+        large: 'https://img9.doubanio.com/view/subject/l/public/s26795864.jpg'
+    }
+};
+
+const getMockBook = (id, title, author, rating, pubdate) => {
+    const cover = bookCoverMap[title] || {
         small: `https://picsum.photos/100/140?random=${id}`,
-        large: `https://picsum.photos/200/280?random=${id}`,
-        medium: `https://picsum.photos/150/210?random=${id}`
-    },
-    tags: [
-        { title: '小说', count: 1000 },
-        { title: '文学', count: 800 }
-    ],
-    summary: '这是一本精彩的图书，讲述了一个动人的故事。'
-});
+        medium: `https://picsum.photos/150/210?random=${id}`,
+        large: `https://picsum.photos/200/280?random=${id}`
+    };
+    
+    return {
+        id: id,
+        title: title,
+        subtitle: '',
+        author: [author],
+        publisher: '出版社',
+        pubdate: pubdate,
+        rating: {
+            average: rating,
+            max: 10,
+            min: 0
+        },
+        image: cover.medium,
+        images: {
+            small: cover.small,
+            large: cover.large,
+            medium: cover.medium
+        },
+        tags: [
+            { title: '小说', count: 1000 },
+            { title: '文学', count: 800 }
+        ],
+        summary: '这是一本精彩的图书，讲述了一个动人的故事。'
+    };
+};
 
 const initialEmotionBooks = {
     title: '最受关注的图书 | 情感类',
