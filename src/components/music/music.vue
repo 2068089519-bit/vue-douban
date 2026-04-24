@@ -36,7 +36,7 @@
             <div class="album-grid">
                 <div class="album-card" v-for="album in featuredAlbums" :key="album.id">
                     <div class="album-cover">
-                        <img :src="album.cover" :alt="album.title" class="cover-img"/>
+                        <img :src="album.cover" :alt="album.title" class="cover-img" @error="handleImageError"/>
                         <div class="play-overlay">
                             <span class="play-icon">▶</span>
                         </div>
@@ -167,6 +167,9 @@
         },
         methods: {
             ...mapActions(['musicTag', 'musicId']),
+            handleImageError(event) {
+                event.target.src = '/static/preview/music.png';
+            },
             toMore(tag) {
                 this.$router.push({
                     name: 'musicMore',

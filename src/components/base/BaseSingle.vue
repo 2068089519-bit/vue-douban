@@ -1,6 +1,8 @@
 <template>
     <li class="single" @click="signleInfo">
-        <div class="img" :style="{backgroundImage: 'url('+img+')'}"></div>
+        <div class="img">
+            <img :src="img" :alt="item.title" @error="handleImageError" class="cover-img"/>
+        </div>
         <p class="title">{{item.title}}</p>
         <div class="score">
             <div v-if="item.rating.average != 0">
@@ -29,6 +31,9 @@
         methods: {
             signleInfo() { 
                 this.$emit('signle', this.item.id);
+            },
+            handleImageError(event) {
+                event.target.src = '/static/preview/movie.png';
             }
         },
         computed: {
@@ -61,8 +66,15 @@
     margin-right: 7px;
     .img {
         height: 143px;
-        background-size: cover;
-        background-position: center center;
+        position: relative;
+        overflow: hidden;
+        background: #f0f0f0;
+    }
+    .cover-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
     }
     .title {
         padding: 4% 0;
