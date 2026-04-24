@@ -12,26 +12,142 @@ const MOV_INFO = 'MOV_INFO';  // 电影条目
 const MOV_INFO_PHOTO = 'MOV_INFO_PHOTO';  // 电影剧照
 const MOV_ACTOR = 'MOV_ACTOR';  // 电影演员详细信息
 
-const getMockMovie = (id, title, rating) => ({
-    id: id,
-    title: title,
-    original_title: title,
-    rating: {
-        average: rating,
-        max: 10,
-        min: 0
+const moviePosterMap = {
+    '流浪地球2': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2887961608.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2887961608.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2887961608.jpg'
     },
-    genres: ['剧情', '爱情'],
-    year: '2023',
-    images: {
+    '满江红': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2870926945.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2870926945.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2870926945.jpg'
+    },
+    '蜘蛛侠：纵横宇宙': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2887162990.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2887162990.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2887162990.jpg'
+    },
+    '消失的她': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2891706490.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2891706490.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2891706490.jpg'
+    },
+    '长安三万里': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2892732165.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2892732165.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2892732165.jpg'
+    },
+    '奥本海默': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2895981076.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2895981076.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2895981076.jpg'
+    },
+    '孤注一掷': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2895198832.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2895198832.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2895198832.jpg'
+    },
+    '肖申克的救赎': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p480747492.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p480747492.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p480747492.jpg'
+    },
+    '霸王别姬': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2561716440.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2561716440.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2561716440.jpg'
+    },
+    '阿甘正传': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2372307693.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2372307693.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2372307693.jpg'
+    },
+    '泰坦尼克号': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p457760035.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p457760035.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p457760035.jpg'
+    },
+    '千与千寻': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2557573348.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2557573348.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2557573348.jpg'
+    },
+    '美丽人生': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p511118032.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p511118032.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p511118032.jpg'
+    },
+    '星际穿越': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2206088801.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2206088801.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2206088801.jpg'
+    },
+    '热辣滚烫': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2922555828.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2922555828.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2922555828.jpg'
+    },
+    '飞驰人生2': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2936477425.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2936477425.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2936477425.jpg'
+    },
+    '第二十条': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2940946866.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2940946866.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2940946866.jpg'
+    },
+    '我们一起摇太阳': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2928371837.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2928371837.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2928371837.jpg'
+    },
+    '红毯先生': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2931938242.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2931938242.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2931938242.jpg'
+    },
+    '大红包': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2618423483.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2618423483.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2618423483.jpg'
+    },
+    '熊出没·逆转时空': {
+        small: 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2928370786.jpg',
+        medium: 'https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2928370786.jpg',
+        large: 'https://img9.doubanio.com/view/photo/l_ratio_poster/public/p2928370786.jpg'
+    }
+};
+
+const getMockMovie = (id, title, rating) => {
+    const poster = moviePosterMap[title] || {
         small: `https://picsum.photos/100/140?random=${id}`,
-        large: `https://picsum.photos/200/280?random=${id}`,
-        medium: `https://picsum.photos/150/210?random=${id}`
-    },
-    directors: [{ id: 1, name: '导演A' }],
-    casts: [{ id: 1, name: '演员A' }, { id: 2, name: '演员B' }],
-    subtype: 'movie'
-});
+        medium: `https://picsum.photos/150/210?random=${id}`,
+        large: `https://picsum.photos/200/280?random=${id}`
+    };
+    
+    return {
+        id: id,
+        title: title,
+        original_title: title,
+        rating: {
+            average: rating,
+            max: 10,
+            min: 0
+        },
+        genres: ['剧情', '爱情'],
+        year: '2023',
+        images: {
+            small: poster.small,
+            large: poster.large,
+            medium: poster.medium
+        },
+        directors: [{ id: 1, name: '导演A' }],
+        casts: [{ id: 1, name: '演员A' }, { id: 2, name: '演员B' }],
+        subtype: 'movie'
+    };
+};
 
 const initialHotMovies = [
     getMockMovie(10001, '流浪地球2', 8.3),
